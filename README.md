@@ -45,3 +45,18 @@ DATABASES = {
 
 ```python manage.py runserver```
 
+### Sample Database Source
+
+An sql source of the northwind database included in `db_source` folder to enable you to create the database.
+
+#### Create database
+
+- Create the database (current app uses `northwind` as the name)
+
+#### Import SQL dump
+
+- Import the SQL Dump as `\i <path_to_db_source>/northwind.sql`
+
+#### Update `settings.py`
+
+- Update the `settings.py` with the appropriate credentials
