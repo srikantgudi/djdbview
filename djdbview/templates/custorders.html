@@ -1,0 +1,17 @@
+{% block content %}
+<div>
+    <h2>Customer Orders</h2>
+    {% for o in orders %}
+    <div style="cursor: pointer;"></div>
+        <div class="link" onclick="showDetails('order-{{o.order_id}}', '{{o.order_id}}')">
+            {{o.order_id}} | {{o.order_date | date:'d-M-Y'}} | {{o.shipped_date | date:'d-M-Y'}}
+        </div>
+    </div>
+    <div id="order-{{o.order_id}}" style="margin:1rem 4rem;display: none;">-- order details --</div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+<script>
+</script>

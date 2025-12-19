@@ -1,0 +1,44 @@
+* {
+    font-family: helvetica;
+    font-weight: 400;
+}
+body {
+    margin: 0 5vw;
+}
+a {
+    text-decoration: none;
+}
+thead {
+    position: sticky;
+    top: 0;
+    background-color: #303030;
+    color: whitesmoke;
+}
+td {
+    padding: 0.25rem 0.5rem;
+}
+thead {
+    position:sticky;
+    top:0;
+    background-color:#303030;
+    color:whitesmoke;
+}
+.link {
+    cursor: pointer;
+}
+.link:hover {
+    color: maroon;
+}
+.box {
+    padding:0.25rem;
+    box-shadow: 0 0 4px #999;
+    margin: 0.25rem;
+}
+.grid12 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+}
+button {
+    padding: 0.5rem auto;
+}

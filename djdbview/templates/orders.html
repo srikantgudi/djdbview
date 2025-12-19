@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <h2>Orders</h2>
+    <div style="height:70vh;overflow-y:auto;width:100%;">
+        {% for o in orders %}
+        <div style="padding:0.5rem;margin:0.5rem;box-shadow: 0 0 4px #999;">
+            <div role="button" style="cursor: pointer;" onclick="showdetails('order-{{o.order_id}}', '{{o.order_id}}')">
+                {{o.order_id}} | {{o.order_date | date:'d-M-Y'}} | {{o.shipped_date | date:'d-M-Y'}}
+            </div>
+            <div style="display: none;margin:0.25rm" id="order-{{o.order_id}}" onclick="closeorder('order-{{o.order_id}}')">-- order details for {{o.order_id}} --</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    let previd = null;
+    async function showdetails(id,orderid) {
+        if (!previd) {
+            previd = id;
+        } else {
+            if (previd){
+                document.getElementById(previd).style.display = 'none';
+                previd = id;
+            } else {
+                //previd == id
+                alert('-- same -- ');
+                document.getElementById(id).style.display = 'none';
+                previd = null;
+            }
+        }
+        console.log('id = ',id, ' | orderid: ', orderid);
+        const el = document.getElementById(id);
+        if (el.style.display == 'none') {
+            el.style.display = 'block';
+            const resp = await fetch(`/order/${orderid}/details`);
+            el.innerHTML = await resp.text();
+        } else {
+            el.style.display = 'none'
+        }
+    }
+</script>
+{% endblock %}

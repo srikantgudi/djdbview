@@ -1,0 +1,22 @@
+<div style="height: 70vh;overflow-y: auto;">
+    <table width="100%">
+        <thead>
+            <tr>
+                <td align="45%">Product name</td>
+                <td align="30%">Quantity per unit</td>
+                <td style="text-align: right;">Unit price</td>
+                <td style="text-align: right;">Reorder level</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{p.product_name}}</td>
+                <td>{{p.quantity_per_unit}}</td>
+                <td align="right">{{p.unit_price | floatformat:2}}</td>
+                <td align="right">{{p.reorder_level}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

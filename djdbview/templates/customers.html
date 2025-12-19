@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div>
+    <h2>Customers</h2>
+    <div style="height:70vh;overflow-y:auto;">
+        {% for c in customers %}
+        <div style="margin: 0.25rem;box-shadow: 0 0 4px #999;">
+            <div class="link" onclick="showorders('cust-{{c.customer_id}}', '{{c.customer_id}}')">{{c.company_name}} | {{c.city}} | {{c.country}}</div>
+            <div id="cust-{{c.customer_id}}" style="margin:1rem 2rem;display: none;">--odetails --</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    let prevCustElId = null;
+
+    async function showorders(elid,custid) {
+        if (prevCustElId) {
+            console.log('-> prevCustElId:',prevCustElId);
+            document.getElementById(prevCustElId).style.display = 'none';
+        }
+        prevCustElId = elid;
+        let el = document.getElementById(elid);
+        el.style.display = 'block';
+        el.innerHTML = 'Loading ORDERS....for :: <strong>' + custid + '</strong>';
+        const resp = await fetch(`/customer/${custid}/orders`);
+        const data = await resp.text();
+        el.innerHTML = data;
+
+    }
+    let prevOrderElId = null;
+
+    async function showDetails(orderElid,orderid) {
+        if (prevOrderElId) {
+            console.log('-> prevOrderElId:',prevOrderElId);
+            document.getElementById(prevOrderElId).style.display = 'none';
+        }
+        prevOrderElId = orderElid;
+        // console.log('orderElid:',orderElid,' orderid:', orderid);
+        let el = document.getElementById(orderElid);
+        const resp = await fetch(`/order/${orderid}/details`);
+        let data = await resp.text();
+        console.log('==> data:', data);
+        el.style.display = 'block';
+        el.innerHTML = data;
+
+    }
+</script>
+{% endblock %}
